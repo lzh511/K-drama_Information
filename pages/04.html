@@ -1,0 +1,234 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>ペーパー・ハウス・コリア — 統一通貨を奪え</title>
+<meta name="robots" content="noindex, nofollow">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Gowun+Batang:wght@400;700&family=Noto+Serif+KR:wght@300;400;500;700&family=Noto+Serif+JP:wght@400;500;700&family=IBM+Plex+Sans+KR:wght@300;400;500&family=Cormorant+Garamond:ital,wght@0,400;0,500;1,400&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --paper: #f5efe1;
+    --paper-deep: #ede5d0;
+    --ink: #1c1a17;
+    --ink-soft: #4a4640;
+    --ink-mute: #8a8378;
+    --rule: #c9bfa7;
+    --accent: #6e2828;
+  }
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  html { scroll-behavior: smooth; }
+  body {
+    background: var(--paper);
+    color: var(--ink);
+    font-family: 'Noto Serif KR', serif;
+    font-weight: 400;
+    line-height: 1.7;
+    min-height: 100vh;
+    background-image:
+      radial-gradient(ellipse at top, rgba(0,0,0,0.02) 0%, transparent 60%),
+      url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='3' /%3E%3CfeColorMatrix values='0 0 0 0 0.1 0 0 0 0 0.08 0 0 0 0 0.05 0 0 0 0.04 0' /%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' /%3E%3C/svg%3E");
+  }
+  .page { max-width: 640px; margin: 0 auto; padding: 64px 32px 0; }
+  .poster-frame { text-align: center; margin-bottom: 56px; }
+  .poster {
+    width: 260px; max-width: 70%; height: auto;
+    box-shadow: 0 1px 0 rgba(255,255,255,0.4) inset, 0 2px 6px rgba(28,26,23,0.12), 0 16px 36px rgba(28,26,23,0.18);
+    border-radius: 2px;
+  }
+  .poster-placeholder {
+    width: 260px; max-width: 70%; aspect-ratio: 5 / 7;
+    margin: 0 auto;
+    background: linear-gradient(135deg, #d6c9a8 0%, #b8a47e 50%, #8a7959 100%);
+    box-shadow: 0 2px 6px rgba(28,26,23,0.12), 0 16px 36px rgba(28,26,23,0.18);
+    border-radius: 2px;
+    display: flex; align-items: center; justify-content: center;
+    color: rgba(255,255,255,0.7);
+    font-family: 'IBM Plex Sans KR', sans-serif;
+    font-size: 11px; letter-spacing: 0.3em; text-transform: uppercase;
+  }
+  .title-jp {
+    font-family: 'Noto Serif JP', serif; font-weight: 700; font-size: 46px;
+    line-height: 1.2; text-align: center; margin-bottom: 12px;
+    letter-spacing: 0.02em; color: var(--ink);
+  }
+  .title-ko {
+    text-align: center; font-family: 'Noto Serif KR', serif; font-weight: 400;
+    font-size: 16px; color: var(--ink-mute); letter-spacing: 0.04em; margin-bottom: 64px;
+  }
+  .title-ko::before, .title-ko::after {
+    content: ''; display: inline-block; width: 18px; height: 1px;
+    background: var(--rule); vertical-align: middle; margin: 0 12px;
+  }
+  .narrative {
+    font-family: 'Noto Serif KR', serif; font-weight: 400; font-size: 17.5px;
+    line-height: 2; color: var(--ink); letter-spacing: 0.005em;
+  }
+  .narrative p { margin-bottom: 24px; }
+  .narrative p:first-child::first-letter {
+    font-family: 'Gowun Batang', serif; font-weight: 700; font-size: 3.4em;
+    float: left; line-height: 0.9; margin: 8px 12px 0 0; color: var(--accent);
+  }
+  .feedback { margin-top: 80px; }
+  .feedback-form { display: flex; flex-direction: column; gap: 16px; }
+  .feedback-textarea {
+    width: 100%; min-height: 110px; padding: 16px 18px;
+    background: rgba(255,255,255,0.4); border: 1px solid var(--rule); border-radius: 2px;
+    font-family: 'Noto Serif KR', serif; font-size: 15.5px; line-height: 1.8;
+    color: var(--ink); resize: vertical;
+    transition: border-color 0.2s ease, background 0.2s ease;
+  }
+  .feedback-textarea:focus {
+    outline: none; border-color: var(--accent); background: rgba(255,255,255,0.65);
+  }
+  .feedback-textarea::placeholder { color: var(--ink-mute); font-style: italic; }
+  .feedback-submit {
+    align-self: flex-end; background: transparent; color: var(--ink-soft);
+    padding: 8px 22px; font-family: 'IBM Plex Sans KR', sans-serif;
+    font-size: 11px; letter-spacing: 0.2em; text-transform: uppercase;
+    border: 1px solid var(--rule); cursor: pointer; transition: all 0.2s ease;
+  }
+  .feedback-submit:hover { background: var(--ink); color: var(--paper); border-color: var(--ink); }
+  .feedback-thanks {
+    text-align: center; font-family: 'Gowun Batang', serif; font-size: 15px;
+    color: var(--ink-mute); padding: 24px 16px; display: none; font-style: italic;
+  }
+  .feedback-thanks.shown { display: block; }
+  .return-section { margin-top: 72px; text-align: center; }
+  .return-button {
+    display: inline-block; background: var(--ink); color: var(--paper);
+    padding: 15px 44px; font-family: 'IBM Plex Sans KR', sans-serif;
+    font-size: 12px; letter-spacing: 0.24em; text-transform: uppercase;
+    text-decoration: none; border: none; cursor: pointer;
+    transition: background 0.2s ease;
+  }
+  .return-button:hover { background: var(--accent); }
+  .site-foot {
+    margin-top: 80px; padding: 28px 0 40px; text-align: center;
+    border-top: 1px solid var(--rule);
+    font-family: 'IBM Plex Sans KR', sans-serif; font-size: 10px;
+    letter-spacing: 0.24em; text-transform: uppercase; color: var(--ink-mute);
+  }
+  @media (max-width: 640px) {
+    .page { padding: 40px 22px 0; }
+    .poster, .poster-placeholder { width: 200px; }
+    .title-jp { font-size: 32px; }
+    .title-ko { font-size: 14px; margin-bottom: 48px; }
+    .narrative { font-size: 16px; line-height: 1.95; }
+  }
+  body { animation: fadeIn 0.8s ease; }
+  @keyframes fadeIn { from { opacity: 0; } to { opacity: 1; } }
+  /* iframe display:none 일부 브라우저에서 POST 생략 가능 → 시각적으로만 숨김 */
+  .sheet-frame-visually-hidden {
+    position: fixed; width: 1px; height: 1px; left: 0; bottom: 0;
+    opacity: 0; pointer-events: none; border: 0;
+  }
+</style>
+</head>
+<body>
+<div class="page">
+  <div class="poster-frame">
+    <img class="poster" src="../Hed_posters/4.%20%EC%A2%85%EC%9D%B4%EC%9D%98%20%EC%A7%91-%EA%B3%B5%EB%8F%99%EA%B2%BD%EB%B9%84%EA%B5%AC%EC%97%AD.png" alt="ペーパー・ハウス・コリア — 統一通貨を奪え">
+  </div>
+  <h1 class="title-jp">ペーパー・ハウス・コリア — 統一通貨を奪え</h1>
+  <p class="title-ko">종이의 집: 공동경비구역</p>
+  <article class="narrative">
+    <p>통일 한반도의 조폐국에 가면을 쓴 강도단이 들이닥친다. 그 첫 인질극 장면부터 시청자는 단숨에 빠져든다.</p>
+    <p>교수의 작전이 시작되며 강도단에게 짜릿한 시간이 펼쳐진다. 계획대로 작전을 움직이면 거액의 화폐를 다 손에 넣을 수 있지만 그 곁에는 이미 화려한 두뇌 게임이 짜릿한 매력으로 시청자를 흔들고 있다. 경찰을 따돌리려는 긴장과 쭉 빠져드는 박진감이 멈출 수 없는 속도로 자라난다.</p>
+    <p>교수의 두뇌, 베를린의 카리스마, 도쿄의 직진 그리고 화려한 조폐국의 풍경에 시청자는 단숨에 빠져든다. 보는 내내 가슴이 뛰고 손에 땀을 쥐며 시간이 가는 줄도 모르는 통쾌함이 가득하다.</p>
+    <p>마지막 회까지 시청자는 한 회씩 천천히 보는 대신 단숨에 끝까지 한꺼번에 다 달려가는 길을 택한다. 매 순간의 화려한 영상미와 빠른 속도감이 한번에 몰아볼 큰 재미를 안겨준다.</p>
+    <p>재미란 무엇이며 박진감이란 무엇인지 보는 내내 시간이 어디로 흘렀는지. 이 작품은 강도극을 통해 일상의 활력을 주고 시청자 모두가 긴장과 통쾌함에 빠져드는 시간을 함께 보낸다. 보고 난 뒤에도 기분 좋게 환해지는 즐거움이 이 이야기가 남기는 깊은 매력이다.</p>
+  </article>
+  <section class="feedback">
+    <form class="feedback-form" id="feedbackForm" onsubmit="submitFeedback(event)">
+      <textarea class="feedback-textarea" name="impression" placeholder="日本語でご自由にご記入ください（韓国語でも構いません）。"></textarea>
+      <button type="submit" class="feedback-submit">남기기</button>
+    </form>
+    <p class="feedback-hint" id="feedbackHint" style="display:none;font-size:13px;color:var(--ink-mute);margin-top:8px;">시트로 전송되지 않습니다. generate_pages.py 에 웹앱 URL을 설정한 뒤 페이지를 다시 만들어 주세요.</p>
+    <p class="feedback-hint" id="feedbackFileHint" style="display:none;font-size:13px;color:#8b4513;margin-top:8px;">파일을 더블클릭(file://)으로만 열면 브라우저가 구글로 전송을 막을 수 있습니다. 터미널에서 <code style="font-size:12px;">python3 serve.py</code> 실행 후, 터미널에 찍힌 <strong>http://</strong> 주소로 여세요. (이 Mac: 127.0.0.1, 휴대폰·다른 PC: 192.168.…)</p>
+    <div class="feedback-thanks" id="feedbackThanks">감상을 남겨 주셔서 감사합니다.</div>
+  </section>
+  <div class="return-section">
+    <a href="#" class="return-button" onclick="window.close(); return false;">설문으로 돌아가기</a>
+  </div>
+  <footer class="site-foot">Research Use Only · 2026</footer>
+</div>
+<iframe name="gsheetSubmitFrame" id="gsheetSubmitFrame" title="sheet-submit" class="sheet-frame-visually-hidden"></iframe>
+<script>
+  const PAGE_CONFIG = {"url": "https://script.google.com/macros/s/AKfycbzTUOLXj1ll0Rj-9BLpZ9c4vMN8r5f7Q_9fROs7FoVieSK4JdaI2TJry3ppZQLrlG51PQ/exec", "formUrl": "", "entryDrama": "", "entryImp": "", "entryImpJa": "", "entryImpKo": "", "secret": "", "dramaTitle": "ペーパー・ハウス・コリア — 統一通貨を奪え — 종이의 집: 공동경비구역"};
+  function submitFeedback(e) {
+    e.preventDefault();
+    const form = document.getElementById('feedbackForm');
+    const thanks = document.getElementById('feedbackThanks');
+    const hint = document.getElementById('feedbackHint');
+    const fileHint = document.getElementById('feedbackFileHint');
+    const text = form.querySelector('textarea').value.trim();
+    if (!text) return;
+    const formUrl = (PAGE_CONFIG && PAGE_CONFIG.formUrl) ? String(PAGE_CONFIG.formUrl).trim() : '';
+    const scriptUrl = (PAGE_CONFIG && PAGE_CONFIG.url) ? String(PAGE_CONFIG.url).trim() : '';
+    if (formUrl) {
+      const f = document.createElement('form');
+      f.method = 'POST';
+      f.action = formUrl;
+      f.target = 'gsheetSubmitFrame';
+      f.acceptCharset = 'UTF-8';
+      f.enctype = 'application/x-www-form-urlencoded';
+      function add(name, value) {
+        if (!name) return;
+        const inp = document.createElement('input');
+        inp.type = 'hidden';
+        inp.name = name;
+        inp.value = value;
+        f.appendChild(inp);
+      }
+      const title = (PAGE_CONFIG && PAGE_CONFIG.dramaTitle) ? PAGE_CONFIG.dramaTitle : '';
+      add(PAGE_CONFIG.entryDrama, title);
+      if (PAGE_CONFIG.entryImpJa && PAGE_CONFIG.entryImpKo) {
+        add(PAGE_CONFIG.entryImpJa, text);
+        add(PAGE_CONFIG.entryImpKo, text);
+      } else if (PAGE_CONFIG.entryImp) {
+        add(PAGE_CONFIG.entryImp, text);
+      } else if (PAGE_CONFIG.entryImpJa) {
+        add(PAGE_CONFIG.entryImpJa, text);
+      }
+      f.style.cssText = 'position:absolute;left:-9999px;opacity:0';
+      document.body.appendChild(f);
+      f.submit();
+      setTimeout(function() { try { if (f.parentNode) f.parentNode.removeChild(f); } catch (x) {} }, 2000);
+    } else if (scriptUrl) {
+      if (location.protocol === 'file:' && fileHint) {
+        fileHint.style.display = 'block';
+      }
+      const title = (PAGE_CONFIG && PAGE_CONFIG.dramaTitle) ? PAGE_CONFIG.dramaTitle : '';
+      const f = document.createElement('form');
+      f.method = 'POST';
+      f.action = scriptUrl;
+      f.target = 'gsheetSubmitFrame';
+      f.acceptCharset = 'UTF-8';
+      f.enctype = 'application/x-www-form-urlencoded';
+      function addField(name, value) {
+        if (!name) return;
+        const inp = document.createElement('input');
+        inp.type = 'hidden';
+        inp.name = name;
+        inp.value = value;
+        f.appendChild(inp);
+      }
+      addField('drama_title', title);
+      addField('body_text', text);
+      if (PAGE_CONFIG && PAGE_CONFIG.secret) addField('secret', PAGE_CONFIG.secret);
+      f.style.cssText = 'position:absolute;left:-9999px;opacity:0';
+      document.body.appendChild(f);
+      f.submit();
+      setTimeout(function() { try { if (f.parentNode) f.parentNode.removeChild(f); } catch (x) {} }, 2000);
+    } else if (hint) {
+      hint.style.display = 'block';
+    }
+    form.style.display = 'none';
+    thanks.classList.add('shown');
+  }
+</script>
+</body>
+</html>
